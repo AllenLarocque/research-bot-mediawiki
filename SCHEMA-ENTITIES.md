@@ -400,7 +400,8 @@ signer's exact page title), `office` (the office the signer held, as the
 rationale names it: `Chief Forester of British Columbia`, or a deputy's
 office as a red link in the form "Titles of government bodies" gives),
 `tsr` (the review it rests on as the rationale names it, `TSR 4`, blank
-where none), `basis` one of `rationale`, `report`, and `summary`.
+where none), `basis` one of `rationale` or `report`. `summary` is a separate field,
+not a basis.
 
 The summary is one paragraph in the wiki's voice, from the rationale alone:
 what the chief forester set; against what base case; the two or three
