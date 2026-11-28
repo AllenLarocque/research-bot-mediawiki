@@ -49,6 +49,16 @@ one phrase, and is left empty when the source does not say. A row's date is
 the date the figure took effect or was measured, not the date of the
 document that reports it.
 
+Determinations. A determination with a decision page also sets `decision=`
+(the decision page's exact title) and, where the rationale gives the day it
+was made, `determined=` with `determined_precision`:
+`{{Cut row|effective=|precision=|determined=|determined_precision=|m3=|event=|source=|decision=}}`
+(`SCHEMA-ENTITIES.md`, "A determination's decision page"). The row's
+`effective` and `m3` are the decision's; a cut set in steps is a row per
+step, each naming the one decision and citing its rationale. `{{Cut chart}}`
+shows each decision's summary beneath the table; the page does not repeat
+it.
+
 Timber supply area pages. A timber supply area's page uses `{{Tenure}}` with
 `tenure_type=Timber Supply Area`, the area's number as `tenure_id`, the
 natural resource district or districts in `district` only where a cited

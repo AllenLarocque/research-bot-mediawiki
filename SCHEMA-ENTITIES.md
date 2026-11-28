@@ -372,6 +372,76 @@ Document's exact title, which may be a Document with no page yet.
 A Document page cites its Source pages like any other page; it is never
 cited as a source itself.
 
+### A determination's decision page
+
+An allowable annual cut determination has a decision page when a published
+rationale gives it, or, before the review programme of 1992, when an annual
+report or a similar source gives its figure: a Document page
+(`doc_kind=decision`, headed "Decision") titled `<area page> allowable
+annual cut determination (<year>)`, the year the determination was made:
+`Kamloops TSA allowable annual cut determination (2016)`, `TFL 18
+allowable annual cut determination (2017)`. Two determinations of one area
+in one year take the month as well: `Kamloops TSA allowable annual cut
+determination (May 2016)`.
+
+The page, in this order: `{{AI-contributed}}`; `{{Document}}` with
+`doc_kind=decision`, `issuer` the signer's exact page title and
+`issued_date` (+precision) the day the determination was made, and no other
+date; `{{Determination}}` directly after it; one `{{AAC partition}}` per
+partition the rationale sets; `== The review ==`; `{{Relationship}}` rows,
+if any; `{{Entity footer}}`. The page writes no lead: the template renders
+the summary as the lead, footnoted to the rationale's Source page.
+
+`{{Determination}}`: `unit` (the TSA or TFL page's exact title), `aac_m3`
+(digits only: `2600000`), `determined` (the day it was made) and
+`effective` (the day it took effect), each with `determined_precision` or
+`effective_precision` (`day`, `month`, `year`, `circa`), `signed_by` (the
+signer's exact page title), `office` (the office the signer held, as the
+rationale names it: `Chief Forester of British Columbia`, or a deputy's
+office as a red link in the form "Titles of government bodies" gives),
+`tsr` (the review it rests on as the rationale names it, `TSR 4`, blank
+where none), `basis` one of `rationale`, `report`, and `summary`.
+
+The summary is one paragraph in the wiki's voice, from the rationale alone:
+what the chief forester set; against what base case; the two or three
+factors that moved the number; any conditions or instructions attached. Its
+key claims carry the rationale's own words in double quotation marks,
+exactly as the capture prints them, and nothing is interpreted beyond what
+the rationale says. It holds no `<ref>`, no template and no `|` (an
+extension tag in a template parameter is stored as a strip marker); the
+template adds the footnote. Under `basis=report` it says what the report
+gives of the figure and its reasoning, quoted the same way.
+
+`{{AAC partition}}`: `label` as the rationale words the partition
+(`deciduous`, `salvage of dead pine`), `m3` digits only, and `note` for
+anything the rationale attaches to it, in one phrase. Partitions are listed
+in the infobox.
+
+`== The review ==` One paragraph, every sentence cited: the timber supply
+review the determination rests on and its documents (the data package, the
+analysis report, the public discussion paper), each cited to its own Source
+page. Left out where `tsr` is blank.
+
+Sources. The rationale's Source page sets `text_of=` the decision page's
+exact title, with the Province's address in `url` and the Internet Archive
+copy in `archive_url`; each review document's Source page carries both
+addresses too. A report's figure (`basis=report`) cites the report's
+Source page, which takes no `text_of`. The Province's documents are linked,
+not uploaded.
+
+The figures stay on the area page. Its `{{Cut row}}` for the determination
+sets `decision=` the decision page's exact title, and `determined=` with
+`determined_precision` where the rationale gives the day it was made
+(`SCHEMA-TENURE.md`, item 5); the row's `effective`, `precision` and `m3`
+are the decision's `effective`, `effective_precision` and `aac_m3`. A
+rationale that sets the cut in steps (175,000 m³ from 13 July 2017, 137,000
+after 12 July 2022) is one decision page and one row per step, each naming
+it and each citing the rationale's Source page (the evidence that the
+decision schedules the step); the decision's own figure and date are the
+first step's. The area page
+shows each decision's summary beneath its cut table, newest first, read
+from the decision page.
+
 ## Event
 
 An event gets a page when the sources treat it as one named episode (the
