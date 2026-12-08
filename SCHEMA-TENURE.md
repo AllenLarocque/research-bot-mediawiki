@@ -59,6 +59,17 @@ step, each naming the one decision and citing its rationale. `{{Cut chart}}`
 shows each decision's summary beneath the table; the page does not repeat
 it.
 
+Cuts set by an instrument. A cut set by a regulation, a statute or an order
+rather than determined by the chief forester is a row with `set_by=` (the
+instrument as cited: "B.C. Reg. 327/2016, s. 18") and `set_kind=`
+(`regulation`, `statute`, `order`, or `licence` for a cut first set in a
+licence at its award, `set_by=` naming the licence document) in place of `decision=`:
+`{{Cut row|effective=|precision=|m3=|event=|set_by=|set_kind=|source=}}`,
+its `source` citing the instrument's Source page. It has no decision page
+and no `determined`. A row carries `decision=` or `set_by=`, never both;
+the two fields come together, or the row shows an error. Only a brief that
+says so writes these rows.
+
 Timber supply area pages. A timber supply area's page uses `{{Tenure}}` with
 `tenure_type=Timber Supply Area`, the area's number as `tenure_id`, the
 natural resource district or districts in `district` only where a cited
