@@ -75,8 +75,8 @@ Reconciling rows and sources (R1 to R10; operator, 2026-12-14; spec
 decides by these rules and holds nothing for the operator but what R10
 names. Each decision is recorded in the run's findings and its handover
 under "Decided by rule", with its rule's number. The fields `ha=` and
-`note=` exist from the deploy of plan 2026-12-14 Task 8; no brief writes
-them before it.
+`note=`, and `aac_ha=` on a decision page, exist from the deploy of plan
+2026-12-14 Task 8; no brief writes them before it.
 
 R1. Which source wins, once it is the same event. Two sources are first
 shown to describe the same event: they name the same instrument, decision
@@ -90,7 +90,14 @@ higher-ranked source for the same event is corrected to it; the displaced
 value and its source go in the row's `note=` and in the findings file. A
 determination's effective date is the one its rationale states. A row is
 paired with a decision (`decision=`) only when its effective date and
-figure are the decision's, never on a register's date alone.
+figure are the decision's, never on a register's date alone. An exact day
+whose only source gives a year is a fault under this rule. R4's rule that a
+temporary reduction is never a row applies only to rows the bot would
+write; it does not remove a row a source states (Cascadia 2020-01-23: the
+determination's row, paired with its decision, and the summary's row after
+the s. 173 order, which stays with its `note=` naming the order, are two
+events; where both take effect the same day the determination's row sorts
+first).
 
 R2. One event, one row. Two rows on a page are merged only when they give
 the same figure, lie within twelve months of each other, their sources name
@@ -106,7 +113,10 @@ the same figure, gains what the item adds (`set_by=` and `set_kind=`,
 `decision=`, or the higher-ranked citation, cited first) once R1's
 same-event test passes; a coarse row's date becomes the item's day.
 Nothing else on the row changes. A row with `decision=` never gains
-`set_by=`, and a row with `set_by=` never gains `decision=`.
+`set_by=`, and a row with `set_by=` never gains `decision=`; the template
+refuses both. A change-only line whose resulting figure a row of that date
+already states is enriched this way, with `set_kind=order`, if R1's test
+passes; otherwise it is a sentence.
 
 R4. A stated change gives a row only where a source states the cut it
 leaves. For an instrument that states only a change, find a source of rank
@@ -115,20 +125,34 @@ instrument itself, a later order reciting it, the next rationale's account
 of the "current AAC", the province's TFL pages) and ties that figure to the
 instrument or its date. Then the row gives that figure, cited to it, with
 the instrument's `set_by=` and `set_kind=`, and `note=` gives the
-arithmetic, or says it does not agree. Otherwise the instrument is a cited
-sentence in the cut section, giving its change, its date and what it
-applied to, and the arithmetic goes in the findings file. A reduction under
-Part 13 or s. 173 for a designated area is always a sentence, never a row,
-giving the cut in force under it where a source states one. A change in
-hectares applies to a cut in hectares only, and one in cubic metres to one
-in cubic metres only. A computed figure never displaces a figure a source
-states.
+arithmetic, or says it does not agree. If the cut before the change, plus
+or minus the change, does not equal the stated figure, the figure gives a
+row only if its source names this instrument or its date; a "current AAC"
+stated as of a later date may already be net of a temporary reduction.
+Otherwise the instrument is a cited sentence in the cut section, giving its
+change, its date and what it applied to, and the arithmetic goes in the
+findings file. A row already on the page with the instrument's date and
+figure is enriched instead (R3); if that row carries `decision=`, which
+cannot take `set_by=`, the instrument is a sentence. Where a row of the
+instrument's date gives another figure (TFL 1 2011, TFL 43 2016, TFL 60
+2010, TFL 52 2006), R1's same-event test decides first whether that row is
+the instrument's event: if it is, and the row's source ranks (a) to (c),
+the instrument enriches it and `note=` records the disagreement; otherwise
+the row stands as it is and the instrument is a sentence. A step effective
+on its own date gets its own row only if a source states the cut after it.
+A reduction under Part 13 or s. 173 for a designated area is temporary, and
+the bot never writes it as a row: it is a sentence, giving the cut in force
+under it where a source states one. This limits only rows the bot would
+write; a row a source itself states stays (R1). A change in hectares
+applies to a cut in hectares only, and one in cubic metres to one in cubic
+metres only. A computed figure never displaces a figure a source states.
 
 R5. Woodland licence and community forest adjustments. The run that meets
 them first captures the Allowable Annual Cut Administration Regulation
 (B.C. Reg. 69/2009) in the versions in force on the adjustments' dates and
 reads its provisions for new woodland licences and community forest
-agreements and their exceptions. Where the provision in force covers the
+agreements and their exceptions; the reading, quoted with section and
+version, goes in the handover. Where the provision in force covers the
 licence, the row is a set row: `set_kind=regulation`, `set_by=` the
 regulation and its section (cited to the capture), the province's page
 cited for the date and figure, and an event naming the licence. Where the
@@ -139,22 +163,28 @@ R6. A figure for part of a unit, a recited total, or no figure. A Great Bear
 Rainforest or other part, a BC Timber Sales or third-party portion, a
 deleted area's volume, one block's figure, a total an instrument amending a
 portion merely recites, and a partition-only decision are each a cited
-sentence in the unit's cut section, never a row. An instrument that
-creates, splits or ends a licence and states no cut gives no row.
+sentence in the unit's cut section, never a row and never a partition on a
+decision page they do not belong to. An instrument that creates, splits or
+ends a licence and states no cut gives no row; the licence's first cut is
+the first row a source states.
 
 R7. Cuts in hectares. A cut set as an area of harvest in hectares a year is
 a row with `ha=` in place of `m3=`, paired with its decision page
 (`aac_ha=`). A volume order that takes effect only on an undated future
 event gives no row; it is a cited sentence stating the figure and the
-condition.
+condition. R7 comes before R8 for these.
 
 R8. Dates. A rationale with no signing date but a stated effective date is
-written, its signing and `issued_date` left blank. A determination whose
-effective date no capture gives is written with `precision=year` if a
-source states the year it took effect, else it stays `not found`. An
-effective date earlier than the signing is written as stated. A
-year-precision row covers its whole year and is never read as 1 January. A
-row paired with a decision takes the decision's effective precision.
+written, its signing and `issued_date` left blank; the page title's year is
+the sourced year of the decision, and `determined` takes the precision the
+documents support. A determination whose effective date no capture gives is
+written with `precision=year` if a source states the year it took effect,
+not only the year it was signed, else it stays `not found`. An effective
+date earlier than the signing is written as stated, and never "corrected"
+to the signing. A year-precision row covers its whole year and is never read
+as 1 January. A row paired with a decision takes the precision of the
+decision's effective date, and the decision page's `effective_precision`
+matches.
 
 R9. What a reconciling run may fix. A cut section with no `{{Cut chart}}`
 gains it. A rationale's Source page may be corrected in `source_type` and
@@ -163,8 +193,8 @@ in the publisher's name as the document prints it (and may gain
 the wrong signer is corrected.
 
 R10. What still goes to the operator: a modelling question no rule here
-answers; two rank (a) documents for one event that contradict each other;
-anything outside the brief's scope.
+answers; two rank (a) documents for one event that contradict each other,
+neither correcting the other; anything outside the brief's scope.
 
 Timber supply area pages. A timber supply area's page uses `{{Tenure}}` with
 `tenure_type=Timber Supply Area`, the area's number as `tenure_id`, the
