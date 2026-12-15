@@ -393,12 +393,12 @@ if any; `{{Entity footer}}`. The page writes no lead: the template renders
 the summary as the lead, footnoted to the rationale's Source page.
 
 `{{Determination}}`: `unit` (the TSA or TFL page's exact title), `aac_m3`
-(digits only: `2600000`), `determined` (the day it was made) and
+(digits only: `2600000`) or, for a cut set in hectares (`SCHEMA-TENURE.md` R7), `aac_ha` (a number: `320` or `315.8`) in its place, `determined` (the day it was made) and
 `effective` (the day it took effect), each with `determined_precision` or
 `effective_precision` (`day`, `month`, `year`, `circa`), `signed_by` (the
 signer's exact page title), `office` (the office the signer held, as the
 rationale names it: `Chief Forester of British Columbia`, or a deputy's
-office as a red link in the form "Titles of government bodies" gives),
+office: [[Deputy Chief Forester (British Columbia)]]),
 `tsr` (the review it rests on as the rationale names it, `TSR 4`, blank
 where none), `basis` one of `rationale` or `report`. `summary` is a separate field,
 not a basis.

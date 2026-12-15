@@ -70,6 +70,102 @@ and no `determined`. A row carries `decision=` or `set_by=`, never both;
 the two fields come together, or the row shows an error. Only a brief that
 says so writes these rows.
 
+Reconciling rows and sources (R1 to R10; operator, 2026-12-14; spec
+2026-12-14-determinations-reconcile-design.md). A brief that writes Cut rows
+decides by these rules and holds nothing for the operator but what R10
+names. Each decision is recorded in the run's findings and its handover
+under "Decided by rule", with its rule's number. The fields `ha=` and
+`note=` exist from the deploy of plan 2026-12-14 Task 8; no brief writes
+them before it.
+
+R1. Which source wins, once it is the same event. Two sources are first
+shown to describe the same event: they name the same instrument, decision
+or licence, or a source says so. A shared date or figure is not enough, and
+two events get two rows even on one date. For one event the sources rank:
+(a) the signed instrument or rationale; (b) the province's page for the
+unit; (c) the province's summaries (AAC Summary by TSA, apportionment
+reports); (d) the licensee's documents and management plans; (e) annual
+reports and later histories. A row's date or figure that conflicts with a
+higher-ranked source for the same event is corrected to it; the displaced
+value and its source go in the row's `note=` and in the findings file. A
+determination's effective date is the one its rationale states. A row is
+paired with a decision (`decision=`) only when its effective date and
+figure are the decision's, never on a register's date alone.
+
+R2. One event, one row. Two rows on a page are merged only when they give
+the same figure, lie within twelve months of each other, their sources name
+the same instrument, licence or decision (or one says the other's event is
+its own), and at most one carries `decision=` or `set_by=`. The merged row
+takes the higher-ranked date; the other source becomes a second citation
+and its date goes in `note=`. A row no higher-ranked source gives, but that
+none contradicts, stays. A pair that fails a test stays as two rows.
+
+R3. Enrich, don't hold. A row whose date and figure match an item's, or a
+coarse row (year or month precision) whose period holds the item's date with
+the same figure, gains what the item adds (`set_by=` and `set_kind=`,
+`decision=`, or the higher-ranked citation, cited first) once R1's
+same-event test passes; a coarse row's date becomes the item's day.
+Nothing else on the row changes. A row with `decision=` never gains
+`set_by=`, and a row with `set_by=` never gains `decision=`.
+
+R4. A stated change gives a row only where a source states the cut it
+leaves. For an instrument that states only a change, find a source of rank
+(a) to (c) that states the cut in force once the change took effect (the
+instrument itself, a later order reciting it, the next rationale's account
+of the "current AAC", the province's TFL pages) and ties that figure to the
+instrument or its date. Then the row gives that figure, cited to it, with
+the instrument's `set_by=` and `set_kind=`, and `note=` gives the
+arithmetic, or says it does not agree. Otherwise the instrument is a cited
+sentence in the cut section, giving its change, its date and what it
+applied to, and the arithmetic goes in the findings file. A reduction under
+Part 13 or s. 173 for a designated area is always a sentence, never a row,
+giving the cut in force under it where a source states one. A change in
+hectares applies to a cut in hectares only, and one in cubic metres to one
+in cubic metres only. A computed figure never displaces a figure a source
+states.
+
+R5. Woodland licence and community forest adjustments. The run that meets
+them first captures the Allowable Annual Cut Administration Regulation
+(B.C. Reg. 69/2009) in the versions in force on the adjustments' dates and
+reads its provisions for new woodland licences and community forest
+agreements and their exceptions. Where the provision in force covers the
+licence, the row is a set row: `set_kind=regulation`, `set_by=` the
+regulation and its section (cited to the capture), the province's page
+cited for the date and figure, and an event naming the licence. Where the
+text does not reach it, or an exception may apply, the row is a plain row
+whose event names the licence. R5 is applied before R3.
+
+R6. A figure for part of a unit, a recited total, or no figure. A Great Bear
+Rainforest or other part, a BC Timber Sales or third-party portion, a
+deleted area's volume, one block's figure, a total an instrument amending a
+portion merely recites, and a partition-only decision are each a cited
+sentence in the unit's cut section, never a row. An instrument that
+creates, splits or ends a licence and states no cut gives no row.
+
+R7. Cuts in hectares. A cut set as an area of harvest in hectares a year is
+a row with `ha=` in place of `m3=`, paired with its decision page
+(`aac_ha=`). A volume order that takes effect only on an undated future
+event gives no row; it is a cited sentence stating the figure and the
+condition.
+
+R8. Dates. A rationale with no signing date but a stated effective date is
+written, its signing and `issued_date` left blank. A determination whose
+effective date no capture gives is written with `precision=year` if a
+source states the year it took effect, else it stays `not found`. An
+effective date earlier than the signing is written as stated. A
+year-precision row covers its whole year and is never read as 1 January. A
+row paired with a decision takes the decision's effective precision.
+
+R9. What a reconciling run may fix. A cut section with no `{{Cut chart}}`
+gains it. A rationale's Source page may be corrected in `source_type` and
+in the publisher's name as the document prints it (and may gain
+`text_of=`), nothing else. A sentence a determinations run wrote that names
+the wrong signer is corrected.
+
+R10. What still goes to the operator: a modelling question no rule here
+answers; two rank (a) documents for one event that contradict each other;
+anything outside the brief's scope.
+
 Timber supply area pages. A timber supply area's page uses `{{Tenure}}` with
 `tenure_type=Timber Supply Area`, the area's number as `tenure_id`, the
 natural resource district or districts in `district` only where a cited
